@@ -9,15 +9,20 @@
 ![React](https://img.shields.io/badge/React-18%20%7C%2019-61dafb)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-![Text box with two highlighted mentions and the suggestion list, light theme](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.0/docs/light.png)
+![Text box with two highlighted mentions and the suggestion list, light theme](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.1/docs/light.png)
 
-![The same text box in the dark theme](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.0/docs/dark.png)
+![The same text box in the dark theme](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.1/docs/dark.png)
 
 MIT licensed. No runtime dependencies, ready-made styles, no CSS framework needed.
 Documentación en español: [README.es.md](https://github.com/fullstackcolombia/react-mentions-input/blob/main/README.es.md)
 
+## 🎮 DEMO
+
+Try it in your browser: **[probar-plugins.vercel.app/react-mentions-input](https://probar-plugins.vercel.app/react-mentions-input)**
+
 ## 📚 Contents
 
+- [DEMO](#-demo)
 - [Features](#-features)
 - [Installation](#-installation)
 - [Quick start](#-quick-start)
@@ -172,7 +177,7 @@ export function AsyncUsers() {
 }
 ```
 
-![Suggestion list while results load](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.0/docs/async.png)
+![Suggestion list while results load](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.1/docs/async.png)
 
 ### 4. Create a tag that does not exist
 
@@ -711,7 +716,7 @@ With the list closed, `Tab` and `Esc` behave as usual.
 - Text colors meet WCAG AA contrast in both themes, and the box border reaches 3:1.
 - In forced colors mode, mentions and the active option are outlined.
 
-![Text box and suggestion list in a narrow layout](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.0/docs/mobile.png)
+![Text box and suggestion list in a narrow layout](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.1/docs/mobile.png)
 
 ## 🛠 Troubleshooting
 

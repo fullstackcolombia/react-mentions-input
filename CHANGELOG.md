@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## 0.1.1
+
+- Live demo linked from the documentation.
+
 ## 0.1.0
 
 First release.

@@ -5,9 +5,13 @@ sobre un `<textarea>` o `<input>` real, guardadas en un solo texto.
 
 [English](https://github.com/fullstackcolombia/react-mentions-input/blob/main/README.md)
 
-![Caja con dos menciones resaltadas y la lista de sugerencias, tema claro](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.0/docs/light.png)
+![Caja con dos menciones resaltadas y la lista de sugerencias, tema claro](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.1/docs/light.png)
 
-![La misma caja en tema oscuro](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.0/docs/dark.png)
+![La misma caja en tema oscuro](https://unpkg.com/@fullstackcolombia/react-mentions-input@0.1.1/docs/dark.png)
+
+## DEMO
+
+Pruébalo en tu navegador: **[probar-plugins.vercel.app/react-mentions-input](https://probar-plugins.vercel.app/react-mentions-input)**
 
 ## Características
 

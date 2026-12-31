@@ -1,6 +1,6 @@
 {
   "name": "@fullstackcolombia/react-mentions-input",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mentions for React text boxes: @people, #tags or any trigger, in a real textarea. Async lists, dark mode, English and Spanish. Zero dependencies.",
   "keywords": [
     "react",
