@@ -1,0 +1,299 @@
+/*
+ * Every class and variable starts with "rmi" so it never collides with the host app.
+ * `:where` keeps the specificity at zero: one class of yours is enough to override a variable.
+ * The list lives in a portal, so set variables on `.rmi-root, .rmi-popup` (or in the `style` prop).
+ *
+ * Mention colors: --rmi-mention-at-bg (@), --rmi-mention-hash-bg (#) and --rmi-mention-bg (others).
+ * For one more trigger: .rmi-root .rmi-mention[data-trigger='$'] { --rmi-mention-color: #fde68a; }
+ */
+:where(.rmi-root, .rmi-popup, .rmi-view) {
+  --rmi-accent: #2563eb;
+  --rmi-bg: #ffffff;
+  --rmi-fg: #1f2328;
+  --rmi-muted: #59636e;
+  --rmi-border: #d8dee4;
+  --rmi-box-border: #818b98;
+  --rmi-hover: #eef2f8;
+  --rmi-radius: 10px;
+  --rmi-font-size: 14px;
+  --rmi-mention-bg: #e7e2fb;
+  --rmi-mention-at-bg: #d6e6ff;
+  --rmi-mention-hash-bg: #d3f1dc;
+  color-scheme: light;
+}
+
+:where(.rmi-root, .rmi-popup) {
+  box-sizing: border-box;
+  color: var(--rmi-fg);
+  font-size: var(--rmi-font-size);
+}
+
+:where(.rmi-root, .rmi-popup, .rmi-view)[data-rmi-theme='dark'] {
+  --rmi-accent: #6ea8ff;
+  --rmi-bg: #161b22;
+  --rmi-fg: #e6edf3;
+  --rmi-muted: #9da7b3;
+  --rmi-border: #3d444d;
+  --rmi-box-border: #6e7681;
+  --rmi-hover: #262d36;
+  --rmi-mention-bg: #3b3269;
+  --rmi-mention-at-bg: #173f75;
+  --rmi-mention-hash-bg: #17492a;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.rmi-root, .rmi-popup, .rmi-view)[data-rmi-theme='auto'] {
+    --rmi-accent: #6ea8ff;
+    --rmi-bg: #161b22;
+    --rmi-fg: #e6edf3;
+    --rmi-muted: #9da7b3;
+    --rmi-border: #3d444d;
+    --rmi-box-border: #6e7681;
+    --rmi-hover: #262d36;
+    --rmi-mention-bg: #3b3269;
+    --rmi-mention-at-bg: #173f75;
+    --rmi-mention-hash-bg: #17492a;
+    color-scheme: dark;
+  }
+}
+
+.rmi-root {
+  position: relative;
+  text-align: start;
+  background: var(--rmi-bg);
+  border-radius: var(--rmi-radius);
+}
+
+/* Shared by the box and its mirror: any difference here misaligns the highlight. */
+.rmi-root .rmi-text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--rmi-radius);
+  font-family: inherit;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  font-kerning: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  text-align: start;
+  text-rendering: auto;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.rmi-root[data-single-line] .rmi-text {
+  white-space: pre;
+}
+
+.rmi-root .rmi-box {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  resize: none;
+  background: transparent;
+  border-color: var(--rmi-box-border);
+  color: var(--rmi-fg);
+}
+
+/* Over what follows the box: a line in the flow would stretch the mirror. */
+.rmi-root .rmi-notice {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto;
+  z-index: 2;
+  padding: 6px 10px;
+  background: var(--rmi-bg);
+  border: 1px solid var(--rmi-box-border);
+  border-radius: var(--rmi-radius);
+  font-size: 0.86em;
+}
+
+.rmi-root .rmi-box::placeholder {
+  color: var(--rmi-muted);
+  opacity: 1;
+}
+
+.rmi-root .rmi-box:focus-visible {
+  outline: 2px solid var(--rmi-accent);
+  outline-offset: -1px;
+}
+
+.rmi-root[data-disabled] {
+  opacity: 0.6;
+}
+
+.rmi-root .rmi-mirror {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  overflow: hidden;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* No padding, margin or weight: they would move the text away from the box. */
+.rmi-root .rmi-mention,
+.rmi-view .rmi-mention {
+  --rmi-mention-color: var(--rmi-mention-bg);
+  margin: 0;
+  padding: 0;
+  background: var(--rmi-mention-color);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--rmi-mention-color);
+}
+
+.rmi-root .rmi-mention {
+  color: transparent;
+}
+
+/* The rest of a shown text keeps the color of the page around it. */
+.rmi-view {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.rmi-view .rmi-mention {
+  color: var(--rmi-fg);
+}
+
+.rmi-root .rmi-mention[data-trigger='@'],
+.rmi-view .rmi-mention[data-trigger='@'] {
+  --rmi-mention-color: var(--rmi-mention-at-bg);
+}
+
+.rmi-root .rmi-mention[data-trigger='#'],
+.rmi-view .rmi-mention[data-trigger='#'] {
+  --rmi-mention-color: var(--rmi-mention-hash-bg);
+}
+
+.rmi-popup {
+  position: fixed;
+  z-index: var(--rmi-z-index, 10000);
+  width: min(280px, calc(100vw - 16px));
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  text-align: start;
+  line-height: 1.4;
+  background: var(--rmi-bg);
+  border: 1px solid var(--rmi-border);
+  border-radius: var(--rmi-radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.rmi-popup .rmi-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rmi-popup .rmi-status {
+  padding: 8px;
+  color: var(--rmi-muted);
+}
+
+.rmi-popup .rmi-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: calc(var(--rmi-radius) - 4px);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.rmi-popup .rmi-option[aria-selected='true'] {
+  background: var(--rmi-hover);
+}
+
+.rmi-popup .rmi-option[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rmi-popup .rmi-option-create,
+.rmi-popup .rmi-option-retry {
+  color: var(--rmi-accent);
+}
+
+.rmi-popup .rmi-avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.rmi-popup .rmi-option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rmi-popup .rmi-option-description {
+  color: var(--rmi-muted);
+  font-size: 0.86em;
+}
+
+.rmi-popup .rmi-match {
+  background: none;
+  color: var(--rmi-accent);
+  font-weight: 600;
+}
+
+/* Read by screen readers only. */
+.rmi-root .rmi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* System colors drop backgrounds, so mentions and the active option are outlined instead. */
+@media (forced-colors: active) {
+  /* Above the box, so the text backplate of the box does not hide the outline. */
+  .rmi-root .rmi-mirror {
+    z-index: 2;
+    forced-color-adjust: none;
+  }
+
+  .rmi-root .rmi-mention {
+    background: transparent;
+    box-shadow: none;
+    outline: 1px solid Highlight;
+  }
+
+  .rmi-view .rmi-mention {
+    outline: 1px solid Highlight;
+  }
+
+  .rmi-popup .rmi-option[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .rmi-popup .rmi-match {
+    text-decoration: underline;
+  }
+}
+
+/* iOS zooms into boxes under 16px. */
+@media (pointer: coarse) {
+  :where(.rmi-root, .rmi-popup, .rmi-view) {
+    --rmi-font-size: 16px;
+  }
+}
